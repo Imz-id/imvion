@@ -135,10 +135,15 @@
     const hamburger = document.querySelector("[data-action='toggle-menu']");
     const panel = document.querySelector(".mobile-panel");
     if (hamburger && panel) {
-      hamburger.addEventListener("click", () => {
-        const open = panel.classList.toggle("open");
+      const setMenu = (open) => {
+        panel.classList.toggle("open", open);
         hamburger.setAttribute("aria-expanded", String(open));
+        hamburger.setAttribute("aria-label", open ? "Tutup menu" : "Buka menu");
         document.body.style.overflow = open ? "hidden" : "";
+      };
+      hamburger.addEventListener("click", () => setMenu(!panel.classList.contains("open")));
+      window.addEventListener("resize", () => {
+        if (window.innerWidth > 820 && panel.classList.contains("open")) setMenu(false);
       });
       panel.querySelectorAll("a").forEach((a) =>
         a.addEventListener("click", () => {

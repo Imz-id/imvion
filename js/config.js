@@ -23,7 +23,7 @@ const siteConfig = {
   // Ganti logo dengan mengganti file ini (disarankan format SVG/PNG persegi).
   // Jika file tidak ditemukan, website otomatis menampilkan teks "IMVION".
   logo: "assets/images/logo-v2.svg",
-  favicon: "assets/images/favicon-v2.svg",
+  favicon: "assets/images/favicon-ig.svg",
 
   // Ganti background dengan mengganti file gambar pada assets/images/
   // (boleh .jpg, .png, atau .svg — cukup update path di bawah ini).
