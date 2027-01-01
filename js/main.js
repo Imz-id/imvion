@@ -109,7 +109,7 @@
     let saved = null;
     try { saved = localStorage.getItem("imvion-theme"); } catch (e) { /* storage diblokir */ }
     if (root.getAttribute("data-theme") !== "dark" && root.getAttribute("data-theme") !== "light") {
-      root.setAttribute("data-theme", saved === "dark" ? "dark" : "light");
+      root.setAttribute("data-theme", saved === "light" ? "light" : "dark");
     }
     const syncButtons = () => {
       const dark = root.getAttribute("data-theme") === "dark";
