@@ -100,17 +100,32 @@
     return icons[name] || icons.mail;
   }
 
- /* ---------- Theme toggle (dark default, persisted) ---------- */
+  /* ---------- Theme toggle (default terang, tersimpan) ----------
+     Ikon mengikuti mode tujuan: mode terang menampilkan bulan
+     (klik -> gelap), mode gelap menampilkan matahari (klik -> terang).
+     Aturan tampil/sembunyi ikon ada di css/style.css. */
   function initTheme() {
-    const saved = localStorage.getItem("imvion-theme");
-    document.documentElement.setAttribute("data-theme", saved === "dark" ? "dark" : "light");
-
+    const root = document.documentElement;
+    let saved = null;
+    try { saved = localStorage.getItem("imvion-theme"); } catch (e) { /* storage diblokir */ }
+    if (root.getAttribute("data-theme") !== "dark" && root.getAttribute("data-theme") !== "light") {
+      root.setAttribute("data-theme", saved === "dark" ? "dark" : "light");
+    }
+    const syncButtons = () => {
+      const dark = root.getAttribute("data-theme") === "dark";
+      document.querySelectorAll("[data-action='toggle-theme']").forEach((btn) => {
+        btn.setAttribute("aria-pressed", String(dark));
+        btn.setAttribute("aria-label", dark ? "Ganti ke mode terang" : "Ganti ke mode gelap");
+        btn.title = dark ? "Mode terang" : "Mode gelap";
+      });
+    };
+    syncButtons();
     document.querySelectorAll("[data-action='toggle-theme']").forEach((btn) => {
       btn.addEventListener("click", () => {
-        const current = document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
-        const next = current === "dark" ? "light" : "dark";
-        document.documentElement.setAttribute("data-theme", next);
-        localStorage.setItem("imvion-theme", next);
+        const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        root.setAttribute("data-theme", next);
+        try { localStorage.setItem("imvion-theme", next); } catch (e) { /* abaikan */ }
+        syncButtons();
       });
     });
   }
@@ -232,8 +247,8 @@
   }
 
   document.addEventListener("DOMContentLoaded", () => {
-    applyBranding();
     initTheme();
+    applyBranding();
     initNav();
     initNavSearch();
     initReveal();

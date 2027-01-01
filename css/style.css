@@ -20,6 +20,7 @@ ul { list-style: none; }
 svg { display: block; }
 
 :root {
+  color-scheme: light;
   --primary: #0f766e;
   --primary-strong: #115e59;
   --primary-soft: #e6f2f0;
@@ -34,6 +35,7 @@ svg { display: block; }
   --header-h: 60px;
 }
 [data-theme="dark"] {
+  color-scheme: dark;
   --primary: #2dd4bf;
   --primary-strong: #5eead4;
   --primary-soft: #123330;
