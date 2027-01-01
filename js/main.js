@@ -103,12 +103,12 @@
  /* ---------- Theme toggle (dark default, persisted) ---------- */
   function initTheme() {
     const saved = localStorage.getItem("imvion-theme");
-    if (saved) document.documentElement.setAttribute("data-theme", saved);
+    document.documentElement.setAttribute("data-theme", saved === "dark" ? "dark" : "light");
 
     document.querySelectorAll("[data-action='toggle-theme']").forEach((btn) => {
       btn.addEventListener("click", () => {
-        const current = document.documentElement.getAttribute("data-theme") === "light" ? "light" : "dark";
-        const next = current === "light" ? "dark" : "light";
+        const current = document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
+        const next = current === "dark" ? "light" : "dark";
         document.documentElement.setAttribute("data-theme", next);
         localStorage.setItem("imvion-theme", next);
       });

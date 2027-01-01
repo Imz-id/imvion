@@ -93,10 +93,11 @@ backgrounds: {
 Buka `css/style.css`, cari bagian `:root` paling atas:
 
 ```css
---primary: #69d5f5;   /* warna aksen cyan */
---bg: #050505;         /* background dark mode */
---surface: #111111;
---text: #ffffff;
+--primary: #0f766e;   /* warna aksen teal (mode terang) */
+--bg: #fafafa;
+--surface: #ffffff;
+--text: #1c2422;
+/* mode gelap diatur di blok [data-theme="dark"] di bawahnya */
 ```
 
 Ganti value hex-nya — seluruh tombol, link, dan aksen di website otomatis ikut berubah.

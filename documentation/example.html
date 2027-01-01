@@ -1,109 +1,102 @@
-// ==============================================================
-// WEBSITE CONFIGURATION
-// ==============================================================
-// Edit file ini untuk mengganti hampir seluruh isi website:
-// nama situs, logo, background, warna, dan daftar tools.
-// Setelah menyimpan, cukup refresh browser — tidak perlu ubah
-// file HTML lain. Lihat README.md bagian "CUSTOMIZATION" untuk
-// panduan lengkap.
-// ==============================================================
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contoh Artikel — IMVION</title>
+  <meta name="description" content="Contoh halaman artikel dokumentasi IMVION.">
+  <meta name="theme-color" content="#0f766e">
+  <link rel="icon" href="../assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <!--
+    TEMPLATE ARTIKEL DOKUMENTASI
+    =============================
+    Cara pakai:
+    1. Copy file ini, beri nama baru, contoh: documentation/tutorial-baru.html
+    2. Ganti <title>, konten di dalam <div class="doc-article-body">, dan judul <h1>.
+    3. Tambahkan entry baru di js/documentation.js yang url-nya menunjuk ke file ini.
+    Header & footer di bawah ini sama persis di semua halaman — tidak perlu diubah.
+  -->
 
-// --------------------------------------------------------------
-// 1. IDENTITAS SITUS
-// --------------------------------------------------------------
-const siteConfig = {
-  siteName: "IMVION",
-  tagline: "Dokumentasi | Pribadi",
-  heroTitle: "IMVION",
-  heroSubtitle: "Dokumentasi | Pribadi",
-  description:
-    "Portal pribadi berisi dokumentasi dan kumpulan tools/link yang sering digunakan sehari-hari.",
-  year: 2026,
+  <header class="site-header">
+    <div class="container nav">
+      <a href="../index.html" class="brand" aria-label="IMVION — beranda">
+        <img data-logo src="../assets/images/logo.svg" alt="" width="30" height="30">
+        <span class="brand-text" data-site="name">IMVION</span>
+      </a>
 
-  // Ganti logo dengan mengganti file ini (disarankan format SVG/PNG persegi).
-  // Jika file tidak ditemukan, website otomatis menampilkan teks "IMVION".
-  logo: "assets/images/logo.svg",
-  favicon: "assets/images/favicon.svg",
+      <nav class="nav-links" aria-label="Navigasi utama">
+        <a href="../index.html">Home</a>
+        <div class="nav-dropdown">
+          <a href="../documentation.html" class="nav-dropdown-toggle" aria-haspopup="true" aria-expanded="false">
+            Dokumentasi
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+          </a>
+          <div class="nav-dropdown-menu" data-nav="doc-dropdown"></div>
+        </div>
+        <a href="../tools.html">Tools</a>
+        <a href="../about.html">About</a>
+      </nav>
 
-  // Ganti background dengan mengganti file gambar pada assets/images/
-  // (boleh .jpg, .png, atau .svg — cukup update path di bawah ini).
-  backgrounds: {
-    home: "assets/images/hero-bg.svg",
-    tools: "assets/images/tools-bg.svg",
-    documentation: "assets/images/documentation-bg.svg",
-  },
+      <div class="nav-actions">
+        <button class="icon-btn" type="button" data-action="nav-search" aria-label="Cari">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+        </button>
+        <button class="icon-btn" type="button" data-action="toggle-theme" aria-label="Ganti mode terang/gelap">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+        </button>
+        <button class="hamburger" type="button" data-action="toggle-menu" aria-label="Buka menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
 
-  // Tautan media sosial / kontak. Kosongkan value ("") untuk menyembunyikan.
-  socials: [
-    { label: "GitHub", url: "https://github.com/", icon: "github" },
-    { label: "Instagram", url: "https://instagram.com/", icon: "instagram" },
-    { label: "Email", url: "mailto:hello@example.com", icon: "mail" },
-  ],
+    <div class="mobile-panel">
+      <a href="../index.html">Home</a>
+      <a href="../documentation.html">Dokumentasi</a>
+      <div class="mobile-sub" data-nav="doc-mobile"></div>
+      <a href="../tools.html">Tools</a>
+      <a href="../about.html">About</a>
+    </div>
+  </header>
 
-  about: {
-    title: "Tentang IMVION",
-    body:
-      "IMVION adalah portal pribadi tempat saya menyimpan dokumentasi, catatan, dan kumpulan tools yang sering saya pakai sehari-hari — supaya semuanya mudah diakses dari satu tempat, kapan saja, dari perangkat apa saja.",
-    meta: [
-      { label: "Dibuat oleh", value: "IMVION" },
-      { label: "Dibangun dengan", value: "HTML, CSS, JavaScript" },
-      { label: "Hosting", value: "GitHub Pages" },
-      { label: "Status", value: "Aktif dikembangkan" },
-    ],
-  },
-};
+  <main>
+    <div class="container">
+      <article class="doc-article reveal">
+        <a class="back-link" href="../documentation.html">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg>
+          Kembali ke Dokumentasi
+        </a>
+        <h1>Contoh Artikel</h1>
+        <p class="doc-meta">Contoh · Template</p>
 
-// --------------------------------------------------------------
-// 2. KATEGORI TOOLS (untuk filter chip di halaman Tools)
-// --------------------------------------------------------------
-// key harus sama persis dengan field "category" pada setiap tool di bawah.
-const toolCategories = {
-  download: "Download",
-  audio: "Audio",
-  social: "Sosial Media",
-  image: "Gambar",
-  ai: "AI",
-  translate: "Translate",
-  network: "Network",
-  utility: "Utilitas",
-  lainnya: "Lainnya",
-};
+        <div class="doc-article-body">
+          <p>Ini halaman contoh. Salin file ini, ganti judul dan isinya, lalu tambahkan entry baru di <code>js/documentation.js</code> supaya kartunya muncul di halaman Dokumentasi.</p>
+          <h2>Subjudul</h2>
+          <ul>
+            <li>Poin pertama</li>
+            <li>Poin kedua</li>
+          </ul>
+          <p>Paragraf penutup.</p>
+        </div>
+      </article>
+    </div>
+  </main>
 
-// --------------------------------------------------------------
-// 3. DAFTAR TOOLS
-// --------------------------------------------------------------
-// Cara menambah tool baru: tambahkan satu object baru ke array "tools".
-// Cara menghapus tool: hapus object-nya dari array.
-// Cara mengganti URL: ubah value "url" — tombol otomatis memakai URL baru.
-// "target: _blank" berarti link dibuka di tab baru.
-const tools = [
-  { name: "NexDNS", description: "Layanan DNS custom untuk browsing lebih cepat dan aman.", url: "https://example.com", icon: "assets/icons/network.svg", category: "network", target: "_blank" },
-  { name: "Downloader YT To Audio", description: "Unduh audio dari video YouTube.", url: "https://example.com", icon: "assets/icons/audio.svg", category: "audio", target: "_blank" },
-  { name: "Cobalt.Tools", description: "Downloader video & audio multi-platform.", url: "https://example.com", icon: "assets/icons/download.svg", category: "download", target: "_blank" },
-  { name: "Download Instagram V1", description: "Unduh foto & video dari Instagram (versi 1).", url: "https://example.com", icon: "assets/icons/social.svg", category: "social", target: "_blank" },
-  { name: "Download Instagram V2", description: "Unduh foto & video dari Instagram (versi 2).", url: "https://example.com", icon: "assets/icons/social.svg", category: "social", target: "_blank" },
-  { name: "Downloader Spotify", description: "Unduh lagu dari Spotify.", url: "https://example.com", icon: "assets/icons/audio.svg", category: "audio", target: "_blank" },
-  { name: "Downloader Threads", description: "Unduh foto & video dari Threads.", url: "https://example.com", icon: "assets/icons/social.svg", category: "social", target: "_blank" },
-  { name: "Menggabungkan File", description: "Gabungkan beberapa file menjadi satu.", url: "https://example.com", icon: "assets/icons/merge.svg", category: "utility", target: "_blank" },
-  { name: "Downloader Terabox", description: "Unduh file dari Terabox.", url: "https://example.com", icon: "assets/icons/download.svg", category: "download", target: "_blank" },
-  { name: "Downloader Terabox Server 2", description: "Server cadangan untuk unduh file Terabox.", url: "https://example.com", icon: "assets/icons/download.svg", category: "download", target: "_blank" },
-  { name: "Remove Background", description: "Hapus background gambar secara otomatis.", url: "https://example.com", icon: "assets/icons/cutout.svg", category: "image", target: "_blank" },
-  { name: "Generator Password", description: "Buat password acak yang kuat dan aman.", url: "https://example.com", icon: "assets/icons/lock.svg", category: "utility", target: "_blank" },
-  { name: "Translate Jawa", description: "Terjemahan Bahasa Jawa.", url: "https://example.com", icon: "assets/icons/translate.svg", category: "translate", target: "_blank" },
-  { name: "Translator DeepL", description: "Terjemahan teks berkualitas tinggi dengan DeepL.", url: "https://example.com", icon: "assets/icons/translate.svg", category: "translate", target: "_blank" },
-  { name: "Stock Wallpaper", description: "Koleksi wallpaper resolusi tinggi.", url: "https://example.com", icon: "assets/icons/image.svg", category: "image", target: "_blank" },
-  { name: "Video Converter", description: "Konversi format video secara online.", url: "https://example.com", icon: "assets/icons/convert.svg", category: "utility", target: "_blank" },
-  { name: "Jadwal Kereta Api Indonesia", description: "Cek jadwal & tiket kereta api di Indonesia.", url: "https://example.com", icon: "assets/icons/train.svg", category: "lainnya", target: "_blank" },
-  { name: "AI Generated Video", description: "Buat video menggunakan AI.", url: "https://example.com", icon: "assets/icons/ai.svg", category: "ai", target: "_blank" },
-  { name: "Downloader Video YT HD++", description: "Unduh video YouTube kualitas tinggi.", url: "https://example.com", icon: "assets/icons/video.svg", category: "download", target: "_blank" },
-  { name: "Downloader Video YT", description: "Unduh video YouTube standar.", url: "https://example.com", icon: "assets/icons/video.svg", category: "download", target: "_blank" },
-  { name: "Kata Dieja dalam Citra Bumi", description: "Eksplorasi kata & lokasi lewat citra satelit bumi.", url: "https://example.com", icon: "assets/icons/globe.svg", category: "lainnya", target: "_blank" },
-  { name: "Google Revanced", description: "Versi modifikasi aplikasi Android populer.", url: "https://example.com", icon: "assets/icons/app.svg", category: "lainnya", target: "_blank" },
-  { name: "K-Pop Flac", description: "Unduh musik K-Pop kualitas FLAC lossless.", url: "https://example.com", icon: "assets/icons/audio.svg", category: "audio", target: "_blank" },
-  { name: "Google Revanced (Mirror)", description: "Tautan alternatif untuk unduhan Google Revanced.", url: "https://example.com", icon: "assets/icons/app.svg", category: "lainnya", target: "_blank" },
-  { name: "Proxy", description: "Layanan proxy untuk akses browsing.", url: "https://example.com", icon: "assets/icons/network.svg", category: "network", target: "_blank" },
-  { name: "Free And Simple Video Hosting", description: "Hosting video gratis dan simpel.", url: "https://example.com", icon: "assets/icons/video.svg", category: "utility", target: "_blank" },
-  { name: "Contoh Situs Crack", description: "Contoh tautan — ganti sesuai kebutuhan.", url: "https://example.com", icon: "assets/icons/link.svg", category: "lainnya", target: "_blank" },
-  { name: "AI Pemeriksa Tata Bahasa", description: "Periksa tata bahasa & ejaan otomatis dengan AI.", url: "https://example.com", icon: "assets/icons/ai.svg", category: "ai", target: "_blank" },
-  { name: "Pixelcut AI", description: "Hapus background & edit foto dengan AI.", url: "https://example.com", icon: "assets/icons/cutout.svg", category: "image", target: "_blank" },
-];
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span class="footer-brand" data-site="name">IMVION</span>
+      <span class="footer-copy" data-footer="copy"></span>
+      <div class="footer-social" data-footer="socials"></div>
+    </div>
+  </footer>
+
+  <script src="../js/config.js"></script>
+  <script src="../js/documentation.js"></script>
+  <script src="../js/main.js"></script>
+</body>
+        </html>
+            
