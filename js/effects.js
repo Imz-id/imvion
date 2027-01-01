@@ -5,6 +5,25 @@
   "use strict";
   var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+  /* ---------- Filter refraksi "liquid glass" ----------
+     Distorsi halus pada latar di belakang header/kartu melayang/panel
+     lewat backdrop-filter: url(#imvion-liquid). Hanya bila browser
+     mendukung backdrop-filter; selain itu CSS memakai blur biasa. */
+  if (window.CSS && CSS.supports && (CSS.supports("backdrop-filter", "blur(1px)") || CSS.supports("-webkit-backdrop-filter", "blur(1px)"))) {
+    var svgNS = "http://www.w3.org/2000/svg";
+    var svg = document.createElementNS(svgNS, "svg");
+    svg.setAttribute("aria-hidden", "true");
+    svg.setAttribute("style", "position:absolute;width:0;height:0;overflow:hidden");
+    svg.innerHTML =
+      '<defs><filter id="imvion-liquid" x="-5%" y="-5%" width="110%" height="110%">' +
+      '<feTurbulence type="fractalNoise" baseFrequency="0.008 0.014" numOctaves="2" seed="7" result="noise"/>' +
+      '<feGaussianBlur in="noise" stdDeviation="2.2" result="soft"/>' +
+      '<feDisplacementMap in="SourceGraphic" in2="soft" scale="14" xChannelSelector="R" yChannelSelector="G"/>' +
+      "</filter></defs>";
+    document.body.appendChild(svg);
+    document.documentElement.classList.add("liquid-ready");
+  }
+
   /* ---------- Bar progres scroll gradasi ---------- */
   var bar = document.createElement("div");
   bar.className = "scroll-progress";
@@ -65,7 +84,7 @@
 
   /* ---------- Tilt 3D kartu mengikuti mouse ---------- */
   if (!reduced && window.matchMedia("(pointer: fine)").matches) {
-    document.querySelectorAll(".bento-cell, .tool-card, .doc-card, .benefit").forEach(function (card) {
+    document.querySelectorAll(".bento-cell, .tool-card, .doc-card, .benefit, .faq-item").forEach(function (card) {
       card.addEventListener("pointermove", function (e) {
         var r = card.getBoundingClientRect();
         var px = (e.clientX - r.left) / r.width - 0.5;
@@ -79,7 +98,7 @@
   }
 
   /* ---------- Parallax hero: foto + kartu melayang ---------- */
-  var hero = document.querySelector(".hero");
+  var hero = document.querySelector(".hero, .page-hero");
   var photo = document.querySelector(".hero-photo");
   if (hero && photo && !reduced && window.matchMedia("(pointer: fine)").matches) {
     var layers = photo.querySelectorAll(".float-card");
@@ -103,9 +122,20 @@
 
   /* ---------- Latar 3D bergerak (Three.js) di hero / page-hero ---------- */
   var host = document.querySelector(".hero, .page-hero");
-  if (!host || reduced) return;
+  var ambient = false;
+  if (!host) {
+    /* About & artikel: latar 3D ambient tetap di belakang seluruh halaman,
+       supaya kualitas visualnya setara home/tools/dokumentasi. */
+    host = document.createElement("div");
+    host.className = "ambient-host";
+    host.setAttribute("aria-hidden", "true");
+    host.style.cssText = "position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden";
+    document.body.insertBefore(host, document.body.firstChild);
+    ambient = true;
+  }
+  if (reduced) { if (ambient) host.remove(); return; }
   var canvas = document.createElement("canvas");
-  canvas.className = "hero-3d";
+  canvas.className = ambient ? "hero-3d ambient-3d" : "hero-3d";
   canvas.setAttribute("aria-hidden", "true");
   host.insertBefore(canvas, host.firstChild);
 

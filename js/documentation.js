@@ -23,42 +23,42 @@ const documentation = [
   {
     title: "Cara Publish Website ke GitHub Pages",
     description: "Langkah singkat mem-publish website statis seperti IMVION secara gratis lewat GitHub Pages.",
-    image: "assets/images/doc-placeholder.svg?v=3",
+    image: "assets/photos/sunset-palem.svg",
     url: "documentation/setup-github-pages.html",
     category: "tutorial",
   },
   {
     title: "Struktur & Cara Edit Website IMVION",
     description: "Panduan cepat memahami struktur file IMVION dan cara mengubah konten tanpa banyak coding.",
-    image: "assets/images/doc-placeholder.svg?v=3",
+    image: "assets/photos/kota-malam.svg",
     url: "documentation/tentang-website-ini.html",
     category: "website",
   },
   {
     title: "Tips Menghemat Baterai Android",
     description: "Beberapa pengaturan sederhana agar baterai HP Android lebih awet seharian.",
-    image: "assets/images/doc-placeholder.svg?v=3",
+    image: "assets/photos/foto-pagi.svg",
     url: "documentation/tips-android.html",
     category: "android",
   },
   {
     title: "Cara Ganti Oli Motor Sendiri",
     description: "Panduan dasar mengganti oli mesin motor di rumah tanpa ke bengkel.",
-    image: "assets/images/doc-placeholder.svg?v=3",
+    image: "assets/photos/mobil-balap.svg",
     url: "documentation/ganti-oli-motor.html",
     category: "otomotif",
   },
   {
     title: "Mengenal Dasar Static Site",
     description: "Apa itu static site, kelebihannya, dan kenapa cocok untuk website pribadi.",
-    image: "assets/images/doc-placeholder.svg?v=3",
+    image: "assets/photos/sunset-pantai.svg",
     url: "documentation/dasar-static-site.html",
     category: "teknologi",
   },
   {
     title: "Rekomendasi Aplikasi Produktivitas",
     description: "Beberapa aplikasi yang membantu mengatur catatan, tugas, dan waktu sehari-hari.",
-    image: "assets/images/doc-placeholder.svg?v=3",
+    image: "assets/photos/foto-bunga.svg",
     url: "documentation/rekomendasi-aplikasi.html",
     category: "lainnya",
   },
@@ -89,7 +89,7 @@ const documentation = [
     const label = docCategories[doc.category] || "Dokumentasi";
     return `
       <a class="doc-card reveal in-view" href="${doc.url}">
-        <span class="doc-card-image"><img src="${doc.image}" alt="" loading="lazy" onerror="this.style.display='none'"></span>
+        <span class="doc-card-image"><img src="${doc.image}" alt="" loading="lazy" onerror="this.style.display='none'"><span class="doc-card-badge">${label}</span></span>
         <span class="doc-card-body">
           <span class="doc-card-cat">${label}</span>
           <span class="doc-card-title">${doc.title}</span>

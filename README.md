@@ -71,7 +71,7 @@ Menghapus tool tinggal hapus object-nya. Mengganti tujuan klik tinggal ubah `url
 
 ## Mengganti identitas situs
 
-Nama situs, tagline, logo, dan tautan sosial diatur di `siteConfig` pada `js/config.js`. Logo sekarang `assets/images/logo-v2.svg` (kotak teal + garis pulse); kalau file logo tidak ditemukan, situs menampilkan teks "IMVION" sebagai cadangan.
+Nama situs, tagline, logo, dan tautan sosial diatur di `siteConfig` pada `js/config.js`. Logo sekarang sama dengan favicon: `assets/images/favicon-ig.svg` (foto profil Instagram pemilik); kalau file logo tidak ditemukan, situs menampilkan teks "IMVION" sebagai cadangan.
 
 Warna diatur lewat variabel CSS di bagian atas `css/style.css` (`:root` untuk mode terang, `[data-theme="dark"]` untuk mode gelap). Ganti hex-nya, seluruh aksen ikut berubah.
 
@@ -92,4 +92,4 @@ Repo ini sudah terhubung ke GitHub Pages (branch `main`, folder root), jadi seti
 
 GitHub Pages dan browser HP suka menyimpan CSS/JS lama di cache, jadi habis update tampilan kadang yang tampil masih versi lama (campuran lama-baru, kelihatan seperti bug). Makanya semua halaman memuat aset dengan penanda versi, contohnya `css/style.css?v=4` dan `js/main.js?v=4`.
 
-**Setiap mengubah `css/style.css` atau file di `js/`, naikkan nomor `?v=`-nya di semua halaman HTML** (misalnya `?v=4` → `?v=5`) supaya browser dipaksa mengambil versi baru. Logo/favicon juga pernah diganti nama file (`logo-v2.svg`) untuk alasan yang sama.
+**Setiap mengubah `css/style.css` atau file di `js/`, naikkan nomor `?v=`-nya di semua halaman HTML** (misalnya `?v=4` → `?v=5`) supaya browser dipaksa mengambil versi baru. Logo/favicon juga pernah diganti nama file untuk alasan yang sama.
