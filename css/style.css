@@ -555,3 +555,85 @@ a.bento-cell:hover, a.bento-cell:focus-visible,
   .hero-photo { transform: none; }
   .btn:hover, a.bento-cell:hover, .tool-card:hover, .doc-card:hover { transform: none; }
 }
+
+/* ---------- Efek penuh: 3D, parallax, blur reveal, glow ---------- */
+.scroll-progress {
+  position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 300;
+  background: var(--grad); transform-origin: 0 50%; transform: scaleX(0);
+}
+.cursor-glow {
+  position: fixed; top: 0; left: 0; width: 520px; height: 520px; z-index: 1;
+  pointer-events: none; border-radius: 50%;
+  background: radial-gradient(circle, rgba(139,92,246,.16), rgba(56,189,248,.06) 42%, transparent 68%);
+}
+.hero, .page-hero { isolation: isolate; }
+.hero-3d {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  z-index: -1; opacity: 0; transition: opacity 1.2s ease;
+}
+.hero-3d.ready { opacity: .95; }
+[data-theme="light"] .hero-3d { opacity: 0; }
+[data-theme="light"] .hero-3d.ready { opacity: .38; }
+.hero .container, .page-hero .container { position: relative; z-index: 2; }
+.hero::before {
+  content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+  background: radial-gradient(560px 340px at var(--hx, 78%) var(--hy, 18%), rgba(167,139,250,.22), transparent 62%);
+  transition: background .25s ease;
+}
+.hero-photo { transition: transform .35s ease; will-change: transform; }
+.float-card {
+  position: absolute; z-index: 3; display: flex; flex-direction: column; gap: 2px;
+  padding: 14px 18px; border-radius: 18px; color: #f5f5f8;
+  background: rgba(20,18,32,.72); border: 1px solid rgba(167,139,250,.42);
+  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+  box-shadow: 0 24px 54px rgba(0,0,0,.48), 0 0 0 1px rgba(255,255,255,.04) inset;
+  transition: transform .35s ease;
+}
+.float-card small { font-size: 10.5px; font-weight: 800; letter-spacing: .22em; text-transform: uppercase; color: #c4b5fd; }
+.float-card strong { font-size: 17px; letter-spacing: -0.01em; }
+.float-card-a { left: -26px; top: 34px; transform: rotate(-3deg); }
+.float-card-b { right: -18px; bottom: 44px; transform: rotate(2deg); }
+.float-card-b small { color: #fdba74; }
+@media (max-width: 640px) {
+  .float-card-a { left: 6px; top: 14px; }
+  .float-card-b { right: 6px; bottom: 56px; }
+  .float-card { padding: 10px 14px; }
+  .float-card strong { font-size: 14px; }
+}
+.meta-marquee {
+  overflow: hidden; border-block: 1px solid var(--border);
+  background: color-mix(in srgb, var(--surface) 72%, transparent);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+.meta-track {
+  display: flex; gap: 0; width: max-content; padding: 14px 0;
+  font-size: 11.5px; font-weight: 800; letter-spacing: .24em; text-transform: uppercase;
+  color: var(--text-muted); white-space: nowrap;
+  animation: marquee 26s linear infinite;
+}
+.meta-track span { padding-inline: 22px; }
+.meta-track b { color: var(--primary-strong); font-weight: 800; }
+@keyframes marquee { to { transform: translateX(-50%); } }
+.reveal {
+  opacity: 0; transform: translateY(26px); filter: blur(10px);
+  transition: opacity .7s ease, transform .7s cubic-bezier(.22,.8,.24,1), filter .7s ease;
+}
+.reveal.in-view { opacity: 1; transform: none; filter: blur(0); }
+.bento-cell, .tool-card, .doc-card, .benefit { position: relative; overflow: hidden; will-change: transform; }
+.bento-cell::before, .tool-card::before, .doc-card::before, .benefit::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0;
+  background: radial-gradient(420px 260px at var(--mx, 50%) var(--my, 50%), rgba(139,92,246,.22), transparent 62%);
+  transition: opacity .3s ease;
+}
+.bento-cell:hover::before, .tool-card:hover::before, .doc-card:hover::before, .benefit:hover::before { opacity: 1; }
+.bento-photo::before { display: none; }
+.hero-title { animation: heroIn .9s cubic-bezier(.22,.8,.24,1) both; }
+.hero-subtitle, .hero-actions, .hero-stats { animation: heroIn .9s .12s cubic-bezier(.22,.8,.24,1) both; }
+@keyframes heroIn { from { opacity: 0; transform: translateY(28px); filter: blur(12px); } to { opacity: 1; transform: none; filter: blur(0); } }
+@media (prefers-reduced-motion: reduce) {
+  .meta-track { animation: none; }
+  .reveal { opacity: 1; transform: none; filter: none; }
+  .hero-title, .hero-subtitle, .hero-actions, .hero-stats { animation: none; }
+  .cursor-glow { display: none; }
+}
