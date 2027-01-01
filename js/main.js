@@ -53,7 +53,7 @@
 
     // Footer
     document.querySelectorAll("[data-footer='copy']").forEach((el) => {
-      el.textContent = "\u00A9 " + siteConfig.year + " " + siteConfig.siteName + ". All Rights Reserved.";
+      el.textContent = "\u00A9 " + siteConfig.year + " Imam";
     });
     const socialWrap = document.querySelector("[data-footer='socials']");
     if (socialWrap) {

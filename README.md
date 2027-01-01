@@ -68,10 +68,10 @@ tagline: "Dokumentasi | Pribadi",
 
 ### 2. Mengganti logo
 
-Ganti file `assets/images/logo.svg` dengan file logo kamu sendiri (boleh `.png`/`.svg`, persegi lebih aman). Jika ingin nama file berbeda, update juga:
+Ganti file `assets/images/logo-v2.svg` dengan file logo kamu sendiri (boleh `.png`/`.svg`, persegi lebih aman). Jika ingin nama file berbeda, update juga:
 
 ```js
-logo: "assets/images/logo.svg",
+logo: "assets/images/logo-v2.svg",
 ```
 
 Jika file logo tidak ditemukan/rusak, website otomatis menampilkan teks "IMVION" sebagai fallback — website tidak akan pernah menampilkan gambar patah.
