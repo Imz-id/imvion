@@ -18,7 +18,7 @@
   const arrowIcon =
     '<svg class="tool-card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M9 7h8v8"/></svg>';
 
-  function cardHTML(tool) {
+  function cardHTML(tool, i) {
     const label = toolCategories[tool.category] || "Tools";
     return `
       <a class="tool-card reveal in-view" href="${tool.url}" target="${tool.target || "_self"}" rel="noopener">
@@ -31,7 +31,7 @@
             ${arrowIcon}
           </span>
           <span class="tool-card-desc">${tool.description}</span>
-          <span class="tool-card-tag">${label}</span>
+          <span class="card-meta"><span class="card-index">${String(tools.indexOf(tool)+1).padStart(2,"0")}</span><span class="tool-card-tag">${label}</span><span class="card-meta-dot" aria-hidden="true"></span><span>Buka di tab baru</span></span>
         </span>
       </a>`;
   }

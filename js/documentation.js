@@ -91,7 +91,7 @@ const documentation = [
       <a class="doc-card reveal in-view" href="${doc.url}">
         <span class="doc-card-image"><img src="${doc.image}" alt="" loading="lazy" onerror="this.style.display='none'"><span class="doc-card-badge">${label}</span></span>
         <span class="doc-card-body">
-          <span class="doc-card-cat">${label}</span>
+          <span class="card-meta doc-card-meta"><span class="card-index">${String(documentation.indexOf(doc)+1).padStart(2,"0")}</span><span class="doc-card-cat">${label}</span></span>
           <span class="doc-card-title">${doc.title}</span>
           <span class="doc-card-desc">${doc.description}</span>
           <span class="doc-card-cta">Baca dokumentasi ${arrowIcon}</span>
