@@ -53,7 +53,7 @@
 
     // Footer
     document.querySelectorAll("[data-footer='copy']").forEach((el) => {
-      el.textContent = "\u00A9 " + siteConfig.year + " Imam";
+      el.textContent = "\u00A9 " + siteConfig.year + " imvion";
     });
     const socialWrap = document.querySelector("[data-footer='socials']");
     if (socialWrap) {

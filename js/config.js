@@ -45,7 +45,7 @@ const siteConfig = {
     body:
       "IMVION adalah portal pribadi tempat saya menyimpan dokumentasi, catatan, dan kumpulan tools yang sering saya pakai sehari-hari — supaya semuanya mudah diakses dari satu tempat, kapan saja, dari perangkat apa saja.",
     meta: [
-      { label: "Dibuat oleh", value: "Imam" },
+      { label: "Dibuat oleh", value: "imvion" },
       { label: "Dibangun dengan", value: "HTML, CSS, JavaScript" },
       { label: "Hosting", value: "GitHub Pages" },
       { label: "Status", value: "Aktif dikembangkan" },

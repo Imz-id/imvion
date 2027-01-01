@@ -12,7 +12,8 @@
   <meta property="og:description" content="Portal pribadi berisi dokumentasi dan kumpulan tools/link yang sering digunakan.">
   <meta property="og:type" content="website">
   <link rel="icon" href="assets/images/favicon-v2.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="css/style.css?v=4">
+  <link rel="stylesheet" href="css/style.css?v=5">
+  <noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
 </head>
 <body>
 
@@ -61,44 +62,132 @@
 
   <main>
     <section class="hero">
-      <div class="hero-content">
-        <div class="hero-logo">
-          <img data-logo src="assets/images/logo-v2.svg" alt="" width="64" height="64">
-          <span class="logo-fallback" data-site="name" aria-hidden="true"></span>
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Portal pribadi · Dokumentasi &amp; Tools</p>
+          <h1 class="hero-title">Semua tools dan catatan, <span class="accent">satu pintu.</span></h1>
+          <p class="hero-subtitle">IMVION menyimpan kumpulan tools yang sering dipakai dan dokumentasi pribadi dalam satu tempat — tinggal buka, cari, klik.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="tools.html">Buka Tools
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <a class="btn btn-ghost" href="documentation.html">Baca Dokumentasi</a>
+          </div>
+          <ul class="hero-stats">
+            <li><strong>27</strong><span>tools siap pakai</span></li>
+            <li><strong>9</strong><span>kategori tools</span></li>
+            <li><strong>6</strong><span>artikel dokumentasi</span></li>
+          </ul>
         </div>
-        <h1 class="hero-title" data-site="name">IMVION</h1>
-        <p class="hero-subtitle" data-site="tagline">Dokumentasi | Pribadi</p>
+        <figure class="hero-photo">
+          <img src="assets/photos/foto-langit.svg" alt="Langit pagi dengan daun pepaya, foto dari Instagram imvion" width="1000" height="666" fetchpriority="high">
+          <figcaption>Foto: <a href="https://www.instagram.com/imammachmd/" target="_blank" rel="noopener">@imammachmd</a></figcaption>
+        </figure>
       </div>
     </section>
 
-    <section class="grid-section" id="quick-links">
+    <section class="grid-section" id="fitur">
       <div class="container">
         <div class="section-head reveal">
-          <h2>Akses Cepat</h2>
-          <p>Dua ruang utama di IMVION — dokumentasi yang saya tulis, dan kumpulan tools yang saya pakai sehari-hari.</p>
+          <p class="eyebrow">Fitur</p>
+          <h2>Apa saja yang ada di sini</h2>
+          <p>Dua ruang utama, ditambah hal-hal kecil yang membuat semuanya cepat ditemukan.</p>
         </div>
-        <div class="card-grid docs-grid">
-          <a class="doc-card reveal" href="documentation.html">
-            <span class="doc-card-image"><img src="assets/images/doc-placeholder.svg?v=4" alt="" loading="lazy"></span>
-            <span class="doc-card-body">
-              <span class="doc-card-cat">Jelajahi</span>
-              <span class="doc-card-title">Dokumentasi</span>
-              <span class="doc-card-desc">Tutorial, catatan Android, otomotif, website, teknologi, dan lainnya.</span>
-              <span class="doc-card-cta">Buka Dokumentasi
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M9 7h8v8"/></svg>
-              </span>
+        <div class="bento">
+          <a class="bento-cell bento-wide reveal" href="tools.html">
+            <span class="bento-icon"><img src="assets/icons/download.svg" alt="" width="24" height="24"></span>
+            <span class="bento-title">My Tools</span>
+            <span class="bento-desc">Downloader, converter, translator, AI, network, dan utilitas lain — semuanya mengarah langsung ke website aslinya.</span>
+            <span class="bento-tags"><span>Download</span><span>Audio</span><span>Gambar</span><span>AI</span><span>Translate</span><span>+4 lagi</span></span>
+            <span class="doc-card-cta">Jelajahi Tools
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M9 7h8v8"/></svg>
             </span>
           </a>
-          <a class="doc-card reveal" href="tools.html">
-            <span class="doc-card-image"><img src="assets/images/doc-placeholder.svg?v=4" alt="" loading="lazy"></span>
-            <span class="doc-card-body">
-              <span class="doc-card-cat">Jelajahi</span>
-              <span class="doc-card-title">My Tools</span>
-              <span class="doc-card-desc">Kumpulan tools dan website yang sering saya gunakan, siap dibuka.</span>
-              <span class="doc-card-cta">Buka Tools
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M9 7h8v8"/></svg>
-              </span>
+          <a class="bento-cell bento-photo reveal" href="https://www.instagram.com/imammachmd/" target="_blank" rel="noopener">
+            <img src="assets/photos/foto-bunga.svg" alt="Bunga merah di antara daun hijau, foto dari Instagram imvion" loading="lazy">
+            <span class="bento-photo-label">Dari Instagram @imammachmd</span>
+          </a>
+          <a class="bento-cell reveal" href="documentation.html">
+            <span class="bento-icon"><img src="assets/icons/link.svg" alt="" width="24" height="24"></span>
+            <span class="bento-title">Dokumentasi</span>
+            <span class="bento-desc">Tutorial dan catatan pribadi: Android, website, teknologi, dan lainnya.</span>
+            <span class="doc-card-cta">Baca Dokumentasi
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M9 7h8v8"/></svg>
             </span>
+          </a>
+          <div class="bento-cell reveal">
+            <span class="bento-icon"><img src="assets/icons/globe.svg" alt="" width="24" height="24"></span>
+            <span class="bento-title">Cari &amp; filter cepat</span>
+            <span class="bento-desc">Ketik nama tools atau pilih kategori — hasil langsung tersaring tanpa memuat ulang halaman.</span>
+          </div>
+          <div class="bento-cell bento-full reveal">
+            <span class="bento-icon"><img src="assets/icons/lock.svg" alt="" width="24" height="24"></span>
+            <span class="bento-title">Ringan &amp; tanpa akun</span>
+            <span class="bento-desc">Situs statis murni: cepat dibuka di HP, ada mode terang/gelap, tidak perlu login.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="grid-section benefits-section" id="keunggulan">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Kenapa IMVION</p>
+          <h2>Dibuat supaya tidak ribet</h2>
+        </div>
+        <div class="benefits">
+          <div class="benefit reveal">
+            <span class="benefit-num">01</span>
+            <h3>Satu tempat untuk semua</h3>
+            <p>Tidak perlu mengingat puluhan alamat website. Semua link penting terkumpul dan terkelompok per kategori.</p>
+          </div>
+          <div class="benefit reveal">
+            <span class="benefit-num">02</span>
+            <h3>Langsung ke tujuan</h3>
+            <p>Sekali klik pada kartu tools langsung membuka website aslinya di tab baru — tanpa halaman perantara.</p>
+          </div>
+          <div class="benefit reveal">
+            <span class="benefit-num">03</span>
+            <h3>Enak di perangkat apa saja</h3>
+            <p>Tampilan menyesuaikan layar HP maupun desktop, dengan mode gelap untuk malam hari.</p>
+          </div>
+        </div>
+        <figure class="wide-photo reveal">
+          <img src="assets/photos/foto-pagi.svg" alt="Matahari pagi menembus dedaunan, foto dari Instagram imvion" loading="lazy" width="1000" height="750">
+          <figcaption>Foto: <a href="https://www.instagram.com/imammachmd/" target="_blank" rel="noopener">@imammachmd</a></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="grid-section" id="faq">
+      <div class="container faq-wrap">
+        <div class="section-head reveal">
+          <p class="eyebrow">FAQ</p>
+          <h2>Pertanyaan yang sering muncul</h2>
+        </div>
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>Apa itu IMVION?</summary>
+            <p>Portal pribadi berisi kumpulan tools online yang sering digunakan dan dokumentasi/catatan pribadi, semuanya diakses dari satu halaman.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Apakah tools di sini gratis?</summary>
+            <p>IMVION hanya mengumpulkan tautannya. Sebagian besar tools yang ditautkan bisa dipakai gratis di website masing-masing, sebagian mungkin punya batasan atau paket berbayar.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Bagaimana cara menemukan tools tertentu?</summary>
+            <p>Buka halaman Tools, lalu gunakan kolom pencarian atau chip kategori di bagian atas. Hasilnya langsung tersaring saat kamu mengetik.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Foto-fotonya dari mana?</summary>
+            <p>Foto di halaman ini diambil dari Instagram <a href="https://www.instagram.com/imammachmd/" target="_blank" rel="noopener">@imammachmd</a>.</p>
+          </details>
+        </div>
+        <div class="cta-band">
+          <h2>Siap mulai?</h2>
+          <p>Langsung ke daftar tools dan temukan yang kamu butuhkan.</p>
+          <a class="btn btn-primary" href="tools.html">Buka Tools
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </a>
         </div>
       </div>
@@ -113,8 +202,8 @@
     </div>
   </footer>
 
-  <script src="js/config.js?v=4"></script>
-  <script src="js/documentation.js?v=4"></script>
-  <script src="js/main.js?v=4"></script>
+  <script src="js/config.js?v=5"></script>
+  <script src="js/documentation.js?v=5"></script>
+  <script src="js/main.js?v=5"></script>
 </body>
 </html>
